@@ -17,6 +17,8 @@ namespace SoulsFormats
     /// </summary>
     public class Oodle
     {
+        public static Func<IOodleCompressor> CustomCompressorFactory { get; set; }
+
         public static Dictionary<OodleVersion, IntPtr> OodlePtrs = new Dictionary<OodleVersion, IntPtr>
         {
             {OodleVersion.Oodle9, IntPtr.Zero},
@@ -51,6 +53,9 @@ namespace SoulsFormats
 
         public static IOodleCompressor GetOodleCompressor()
         {
+            if (CustomCompressorFactory != null)
+                return CustomCompressorFactory();
+
             if (Oodle9Ptr != IntPtr.Zero)
             {
                 return new Oodle29();
